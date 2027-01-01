@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, private, browser-based task manager.">
+  <title>QuickTask — Simple Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">PERSONAL PRODUCTIVITY</p>
+        <h1>QuickTask</h1>
+        <p class="subtitle">A simple place to organize what matters.</p>
+      </div>
+      <span class="local-tag">Saved on this device</span>
+    </header>
+
+    <section class="composer" aria-label="Add a task">
+      <label for="taskInput">Add a task</label>
+      <form id="taskForm">
+        <input id="taskInput" maxlength="120" placeholder="What do you need to do?" required>
+        <button type="submit">Add task</button>
+      </form>
+    </section>
+
+    <section class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="active">Active</button>
+        <button class="filter" data-filter="done">Completed</button>
+      </div>
+      <button id="clearDone" class="clear-button" type="button">Clear completed</button>
+    </section>
+
+    <section>
+      <div class="list-heading">
+        <h2>Your tasks</h2>
+        <span id="count">0 tasks</span>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="empty" class="empty">No tasks here yet. Add your first task above.</p>
+    </section>
+
+    <footer>QuickTask stores tasks in your browser using local storage. No account or server required.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
